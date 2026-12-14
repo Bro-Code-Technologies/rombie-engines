@@ -24,6 +24,11 @@
 /* The target: libatari800, driven a frame at a time by port/atari800_libretro.c. */
 #define LIBATARI800 1
 
+/* libatari800/init.c defines this and libatari800/main.c calls it, but init.h doesn't declare it, and
+   Emscripten's clang refuses a call to an undeclared function. Every libatari800 file includes this file
+   first, so the declaration goes here and Atari800's sources stay as they are. */
+int LIBATARI800_ReadConfig(char *option, char *parameters);
+
 /* Emulation */
 #define NEW_CYCLE_EXACT 1
 #define EMUOS_ALTIRRA 1
