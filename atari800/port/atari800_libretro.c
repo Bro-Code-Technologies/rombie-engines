@@ -371,6 +371,9 @@ void PLATFORM_Sleep(double s)
 
 input_template_t *LIBATARI800_Input_array = NULL;
 
+/* sio.c's disk-activity hook for libatari800's host, called only when set; Rombie shows no disk light. */
+void (*disk_activity_callback)(int drive, int operation) = NULL;
+
 int LIBATARI800_Input_Initialise(int *argc, char *argv[])
 {
 	(void)argc;
