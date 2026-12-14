@@ -50,6 +50,13 @@ df3497e4fbf0fe148cec20abd42821fdc1aeb98da4c278bfb60036b1f4e23032  mednafen_supaf
 0a870be6d4f7a019752a019c7f99e9aa69d4540188bc97153ccc119c69ea9808  handy_libretro.wasm
 ```
 
+`rombie-atari800-engine-2026.0.0` (to be released from this build):
+
+```
+842724defd27da2b08c9bf09ab8c20ba9a1bbb7c9b76901e0c22f2ccbdae29ce  atari800_libretro.js
+e4ec76db36b61d64529fa9f8d500b16dcbd32cb6588cd0dc1b4fc6cbe472426e  atari800_libretro.wasm
+```
+
 `rombie-prosystem-engine-2026.0.0`:
 
 ```
@@ -331,7 +338,8 @@ docker build -t rombie-atari800 atari800
 docker run --rm -v "${PWD}:/repo" rombie-atari800 sh /repo/atari800/build.sh
 ```
 
-The output lands in `atari800/out/` with its `SHA256SUMS`. The build follows libretro's own recipe (the core as
+The output lands in `atari800/out/` with its `SHA256SUMS`, and matches the hashes above byte for byte (two builds from
+fresh clones and one from a copy laid out as the source archive gave the same files). The build follows libretro's own recipe (the core as
 `libretro_emscripten.bc`, linked by RetroArch's `Makefile.emscripten`) in the same Emscripten 3.1.46 image as `snes/`,
 with RetroArch without 7-Zip support (`HAVE_7ZIP=0`). It does not use libretro-atari800's own libretro port: Rombie's
 license scan found that `libretro/retro_utils.c` and `.h` and `retro_disk_control.h` carry the Caprice32 libretro
@@ -354,7 +362,9 @@ compiled; `make-source-archive.sh` leaves the same files out of the release's ar
 default, `130XE (128K)`, `400/800 (OS B)` or `5200`; a `.a52` file always runs as a 5200), `atari800_ntscpal`
 (`NTSC` or `PAL`; the 5200 is always NTSC) and `atari800_internalbasic` (`disabled` or `enabled`), read when a game
 loads. The player's own system ROMs are read from the system folder under the names `5200.rom`, `ATARIXL.ROM`,
-`ATARIOSB.ROM`, `ATARIOSA.ROM` and `ATARIBAS.ROM`; without one, Atari800 uses Altirra's replacement. A raw cartridge
+`ATARIOSB.ROM`, `ATARIOSA.ROM` and `ATARIBAS.ROM`; without one, Atari800 uses Altirra's replacement, and the
+machine starts. A file it doesn't recognise is used all the same, as a custom ROM, so a wrong file of the right size
+gives no picture rather than an error. A raw cartridge
 (`.a52`, `.rom`, `.bin`) takes its type from its size, a 16 KB 5200 cartridge as two-chip; a `.car` file names its own.
 The controls:
 
@@ -364,6 +374,8 @@ The controls:
   the keyboard as typed, with Option, Select, Start and Reset on F2 to F5 (Shift+F5 a cold start), Help on F6, Break
   on F7, Clear on Home, the Atari key on the backquote, and Caps on Caps Lock, as Atari800's own frontend has them.
   The arrow keys, Right Ctrl, Alt and the Windows keys type nothing, since Rombie binds the joystick to them.
+  RetroArch keeps any key it has bound for itself (by default Return for the light gun's Start and F5 for its UI
+  companion), so the frontend unbinds those for the keys to reach the computer.
 
 Save states are Atari800's own (libatari800's in-memory state). The core reports no save RAM; a disk the game writes to
 is written to the copy RetroArch loaded.
