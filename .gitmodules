@@ -90,3 +90,11 @@
 	path = netplay/libretro-handy
 	url = https://github.com/libretro/libretro-handy.git
 	shallow = true
+[submodule "atari800/libretro-atari800"]
+	path = atari800/libretro-atari800
+	url = https://github.com/libretro/libretro-atari800.git
+	shallow = true
+[submodule "atari800/RetroArch"]
+	path = atari800/RetroArch
+	url = https://github.com/libretro/RetroArch.git
+	shallow = true
