@@ -17,17 +17,18 @@ rebuilt from here. Each release attaches a full-source archive that includes the
 | `stella/` | RetroArch for Emscripten with Stella, Rombie's Atari 2600 emulator, with a patch of Rombie's that leaves out the code Stella took from z26, lets it build and run in the browser, brings over two input features of Stella's later libretro port, has a saved state bring the paddles and the driving controller back where they were, and keeps the picture right after a new controller starts the game again | `RetroArch`: [libretro/RetroArch](https://github.com/libretro/RetroArch) `a609b709eb9b5d9a7af89dbf40dd5c673280e636` (1.22.2) · `stella`: [stella-emu/stella](https://github.com/stella-emu/stella) `c4016ea4891cb0f90979cb35182214af4c1cb4e7` (7.0c) | GPL-3.0-or-later (RetroArch) with GPL-2.0-or-later (Stella) | `public/cores/stella_libretro.js`, `.wasm` |
 | `prosystem/` | RetroArch for Emscripten with ProSystem, Rombie's Atari 7800 emulator, built without a patch | `RetroArch`: [libretro/RetroArch](https://github.com/libretro/RetroArch) `a609b709eb9b5d9a7af89dbf40dd5c673280e636` (1.22.2) · `prosystem-libretro`: [libretro/prosystem-libretro](https://github.com/libretro/prosystem-libretro) `8a88014287c7a01cd568067e5a557d0a2b2a051f` (1.3e) | GPL-3.0-or-later (RetroArch) with GPL-2.0-or-later (ProSystem) | `public/cores/prosystem_libretro.js`, `.wasm` |
 | `handy/` | RetroArch for Emscripten with Handy, Rombie's Atari Lynx emulator, with a patch of Rombie's that leaves out the loader decryption of Handy's emulated boot ROM (a file that states no license), so a cart starts only with the player's own `lynxboot.img` | `RetroArch`: [libretro/RetroArch](https://github.com/libretro/RetroArch) `a609b709eb9b5d9a7af89dbf40dd5c673280e636` (1.22.2) · `libretro-handy`: [libretro/libretro-handy](https://github.com/libretro/libretro-handy) `bc55d462f0b2d6b073ea93dc552ebd73cec60fd1` (0.97) | GPL-3.0-or-later (RetroArch) with zlib (Handy) | `public/cores/handy_libretro.js`, `.wasm` |
+| `atari800/` | RetroArch for Emscripten with Atari800, Rombie's Atari 5200 and Atari 8-bit computer emulator, through a libretro port of Rombie's own (`port/`), built on Atari800's headless library and leaving out libretro-atari800's own port, whose files carry a non-commercial license or state none | `RetroArch`: [libretro/RetroArch](https://github.com/libretro/RetroArch) `a609b709eb9b5d9a7af89dbf40dd5c673280e636` (1.22.2) · `libretro-atari800`: [libretro/libretro-atari800](https://github.com/libretro/libretro-atari800) `05debffb99f6c6dd51ba5206c08614bcda280762` (Atari800 7.3.0), of which only `atari800/` is built | GPL-3.0-or-later (RetroArch) with GPL-2.0-or-later (Atari800 and the port) | `public/cores/atari800_libretro.js`, `.wasm` |
 
 `netplay/`'s own README describes the engine, its messages and its checks.
 
 ## Which Rombie release used what
 
-| Rombie | `snes/` | `mgba-link/` | `netplay/` | `clownmdemu/` | `gearsystem/` | `stella/` | `prosystem/` | `handy/` |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2026.0.9 | `rombie-snes-engine-2026.0.0` | `rombie-link-cable-engine-2026.0.0` | `rombie-netplay-engine-2026.0.1` | none | none | none | none | none |
-| 2026.0.8 | `rombie-snes-engine-2026.0.0` | `rombie-link-cable-engine-2026.0.0` | `rombie-netplay-engine-2026.0.0` | none | none | none | none | none |
-| 2026.0.7 | `rombie-snes-engine-2026.0.0` | `rombie-link-cable-engine-2026.0.0` | none | none | none | none | none | none |
-| 2026.0.0 to 2026.0.6 | none (SNES ran snes9x from jsDelivr) | `rombie-link-cable-engine-2026.0.0` (the same files) | none | none | none | none | none | none |
+| Rombie | `snes/` | `mgba-link/` | `netplay/` | `clownmdemu/` | `gearsystem/` | `stella/` | `prosystem/` | `handy/` | `atari800/` |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026.0.9 | `rombie-snes-engine-2026.0.0` | `rombie-link-cable-engine-2026.0.0` | `rombie-netplay-engine-2026.0.1` | none | none | none | none | none | none |
+| 2026.0.8 | `rombie-snes-engine-2026.0.0` | `rombie-link-cable-engine-2026.0.0` | `rombie-netplay-engine-2026.0.0` | none | none | none | none | none | none |
+| 2026.0.7 | `rombie-snes-engine-2026.0.0` | `rombie-link-cable-engine-2026.0.0` | none | none | none | none | none | none | none |
+| 2026.0.0 to 2026.0.6 | none (SNES ran snes9x from jsDelivr) | `rombie-link-cable-engine-2026.0.0` (the same files) | none | none | none | none | none | none | none |
 
 ## The files and their SHA-256
 
@@ -318,6 +319,51 @@ valid `lynxboot.img` (512 bytes, passing Handy's CRC check) in the system folder
 it. A BS93 homebrew file loads straight into RAM and needs none. A game with an EEPROM keeps its in-game save in
 `<content name>.eeprom` in the save folder, which Handy writes on reset and when the core shuts down.
 
+**Atari 5200 and Atari 8-bit computers (Atari800)**
+
+```sh
+git submodule update --init atari800/RetroArch atari800/libretro-atari800
+docker build -t rombie-atari800 atari800
+docker run --rm -v "${PWD}:/repo" rombie-atari800 sh /repo/atari800/build.sh
+```
+
+The output lands in `atari800/out/` with its `SHA256SUMS`. The build follows libretro's own recipe (the core as
+`libretro_emscripten.bc`, linked by RetroArch's `Makefile.emscripten`) in the same Emscripten 3.1.46 image as `snes/`,
+with RetroArch without 7-Zip support (`HAVE_7ZIP=0`). It does not use libretro-atari800's own libretro port: Rombie's
+license scan found that `libretro/retro_utils.c` and `.h` and `retro_disk_control.h` carry the Caprice32 libretro
+port's license, which forbids selling or commercial use, and that `libretro-core.c`, `core-mapper.c`, `graph.c`,
+`vkbd.c`, `carts_hash.c`, `retro_vfs.c` and the headers beside them state no license. In its place:
+
+- `port/atari800_libretro.c`, a libretro port of Rombie's own (GPL-2.0-or-later), written from `libretro.h` and
+  Atari800's own sources only. It drives Atari800's headless library (`src/libatari800/`) a frame at a time, and
+  supplies the keyboard, joystick and trigger functions in place of `libatari800/input.c`;
+- `port/config.h`, Atari800's build configuration in place of configure's: libatari800 with sound, the cycle-exact
+  display and Altirra's replacement ROMs, and none of the extras (the monitor's, the expansion cards, the hard disk,
+  the Voice Box and `votrax.c`, the R: device, recording, the NTSC filter);
+- `port/Makefile`, which compiles the files `src/Makefile.am` lists for libatari800, without `libatari800/input.c`,
+  and the port.
+
+`build.sh` keeps only libretro-atari800's `atari800/` folder in its work copy, and drops
+`src/roms/altirra_5200_charset.c` (no license; it compiles to nothing with Altirra's ROMs on), so nothing else can be
+compiled; `make-source-archive.sh` leaves the same files out of the release's archive. The core's library name is
+`Atari800`, as Nostalgist expects for the core name `atari800`. Its options are `atari800_system` (`800XL (64K)`, the
+default, `130XE (128K)`, `400/800 (OS B)` or `5200`; a `.a52` file always runs as a 5200), `atari800_ntscpal`
+(`NTSC` or `PAL`; the 5200 is always NTSC) and `atari800_internalbasic` (`disabled` or `enabled`), read when a game
+loads. The player's own system ROMs are read from the system folder under the names `5200.rom`, `ATARIXL.ROM`,
+`ATARIOSB.ROM`, `ATARIOSA.ROM` and `ATARIBAS.ROM`; without one, Atari800 uses Altirra's replacement. A raw cartridge
+(`.a52`, `.rom`, `.bin`) takes its type from its size, a 16 KB 5200 cartridge as two-chip; a `.car` file names its own.
+The controls:
+
+- **5200:** the stick (the d-pad or the left analog stick), Fire 1 (RetroPad B), Fire 2 (A), Start, Pause (Select)
+  and Reset (X); the keypad on the keyboard's number row and numeric keypad, `*` on Minus and `#` on Equals.
+- **Computers:** the joystick (the d-pad or the left analog stick) and Fire (B); Start and Select on the RetroPad too;
+  the keyboard as typed, with Option, Select, Start and Reset on F2 to F5 (Shift+F5 a cold start), Help on F6, Break
+  on F7, Clear on Home, the Atari key on the backquote, and Caps on Caps Lock, as Atari800's own frontend has them.
+  The arrow keys, Right Ctrl, Alt and the Windows keys type nothing, since Rombie binds the joystick to them.
+
+Save states are Atari800's own (libatari800's in-memory state). The core reports no save RAM; a disk the game writes to
+is written to the copy RetroArch loaded.
+
 **Link Cable's mGBA**
 
 ```sh
@@ -347,13 +393,15 @@ Each engine is released on its own, named like Rombie's PS2 engine: tag `rombie-
 (`rombie-snes-engine-2026.0.0` for `snes/`, `rombie-link-cable-engine-2026.0.0` for `mgba-link/`,
 `rombie-netplay-engine-2026.0.0` for `netplay/`, `rombie-clownmdemu-engine-2026.0.0` for `clownmdemu/`,
 `rombie-gearsystem-engine-2026.0.0` for `gearsystem/`, `rombie-stella-engine-2026.0.0` for `stella/`,
-`rombie-prosystem-engine-2026.0.0` for `prosystem/`, `rombie-handy-engine-2026.0.0` for `handy/`), release name
-"Rombie SNES Engine 2026.0.0", "Rombie Link Cable Engine 2026.0.0", "Rombie Netplay Engine 2026.0.0", "Rombie ClownMDEmu
-Engine 2026.0.0", "Rombie Gearsystem Engine 2026.0.0", "Rombie Stella Engine 2026.0.0", "Rombie ProSystem Engine
-2026.0.0" or "Rombie Handy Engine 2026.0.0". Versions are year-based (`YYYY.N.patch`).
+`rombie-prosystem-engine-2026.0.0` for `prosystem/`, `rombie-handy-engine-2026.0.0` for `handy/`,
+`rombie-atari800-engine-2026.0.0` for `atari800/`), release name "Rombie SNES Engine 2026.0.0", "Rombie Link Cable
+Engine 2026.0.0", "Rombie Netplay Engine 2026.0.0", "Rombie ClownMDEmu Engine 2026.0.0", "Rombie Gearsystem Engine
+2026.0.0", "Rombie Stella Engine 2026.0.0", "Rombie ProSystem Engine 2026.0.0", "Rombie Handy Engine 2026.0.0" or
+"Rombie Atari800 Engine 2026.0.0". Versions are year-based (`YYYY.N.patch`).
 Each release attaches the full-source archive that `make-source-archive.sh` makes: this repo's files for that
 folder at the tag, plus its submodules at the pinned commits. The `handy` archive leaves out Handy's
-`lynx/lynxdec.cpp`, which states no license and which the build does not compile.
+`lynx/lynxdec.cpp`, which states no license and which the build does not compile. The `atari800` archive holds only
+libretro-atari800's `atari800/` folder, without `src/roms/altirra_5200_charset.c`, as the build does.
 
 ```sh
 docker run --rm -v "${PWD}:/repo" -w /repo rombie-snes sh make-source-archive.sh snes rombie-snes-engine-2026.0.0
@@ -401,5 +449,15 @@ compiles in, under their own licenses: Blip_Buffer 0.4.1 (LGPL-2.1-or-later) and
 "Changed for Rombie" comment at each change mark the altered files, as zlib asks. `lynx/lynxdec.cpp`, which states no
 license, is not in the build. The netplay engine's Handy build compiles in the same, with `netplay/patches/handy.patch`,
 which holds the same boot ROM change and adds the ComLynx link; it is zlib as Handy, marked the same way.
+In `atari800/` the build files are GPL-3.0-or-later (RetroArch's), and the port (`port/`) is GPL-2.0-or-later, as the
+Atari800 it builds (each compiled `src/` file: "either version 2 of the License, or (at your option) any later version";
+its `COPYING` is the GPL-2.0 text, as `GPL-2.0.txt`). The Atari800 build compiles in, under their own licenses: Ron
+Fries' POKEY sound header (`pokeysnd.h`, version 2 of the GNU Library General Public License, as ProSystem's; its
+`pokeysnd.c` is GPL-2.0-or-later), Jake Janovetz's Remez filter header (`remez.h`, GNU Library General Public License
+version 2 or later; `remez.c` is GPL-2.0-or-later), Avery Lee's
+Altirra replacement OS, BASIC and 5200 OS ROMs (`src/roms/`, "Copying and distribution of this file, with or without
+modification, are permitted in any medium without royalty provided the copyright notice and this notice are
+preserved"; the notice stays in each file) and `libretro.h` (MIT). No MAME, Genesis Plus GX or snes9x code is
+compiled: `votrax.c`, which came from MAME and PinMAME, is in neither the build nor its configuration.
 pcsx_rearmed's `COPYING` is GPL-2.0 as well; the BSD-3-Clause and public-domain parts it compiles in are listed in
 `netplay/README.md`.

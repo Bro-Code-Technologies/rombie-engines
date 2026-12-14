@@ -44,5 +44,16 @@ case "$folder" in
     ;;
 esac
 
+# Of libretro-atari800, Rombie hands out only the Atari800 emulator (atari800/), which atari800/build.sh
+# builds with Rombie's own port: the repo's libretro/ folder and build files carry a non-commercial license
+# or state none, and roms/altirra_5200_charset.c states none.
+case "$folder" in
+  atari800)
+    find "$tmp/$name/atari800/libretro-atari800" -mindepth 1 -maxdepth 1 ! -name atari800 -exec rm -rf {} +
+    rm "$tmp/$name/atari800/libretro-atari800/atari800/src/roms/altirra_5200_charset.c"
+    echo "kept atari800/libretro-atari800/atari800 only, without src/roms/altirra_5200_charset.c"
+    ;;
+esac
+
 tar -C "$tmp" -czf "$tag-source.tar.gz" "$name"
 echo "$tag-source.tar.gz"
